@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>PDF Master — Project Documentation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+      line-height: 1.7;
+      padding: 48px 56px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    @media print {
+      body {
+        padding: 24px 32px;
+      }
+
+      .page-break {
+        page-break-before: always;
+      }
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 36px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #334155;
+      margin: 20px 0 8px;
+    }
+
+    p,
+    li {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+
+    .badge-blue {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .badge-green {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .badge-purple {
+      background: #f3e8ff;
+      color: #7c3aed;
+    }
+
+    .badge-orange {
+      background: #ffedd5;
+      color: #c2410c;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 12px;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    td {
+      padding: 8px 12px;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    code {
+      font-family: 'Courier New', monospace;
+      font-size: 11.5px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #7c3aed;
+    }
+
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 16px 20px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      overflow-x: auto;
+      margin: 12px 0;
+      line-height: 1.6;
+      font-family: 'Courier New', monospace;
+    }
+
+    .diagram-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 16px 0;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin: 10px 0;
+    }
+
+    .step-num {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-text {
+      flex: 1;
+    }
+
+    .step-text strong {
+      color: #1e293b;
+      font-size: 13px;
+    }
+
+    .step-text span {
+      display: block;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .tree {
+      font-family: 'Courier New', monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #475569;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .tree pre {
+      background: inherit;
+      color: inherit;
+      padding: 0;
+      margin: 0;
+      border-radius: 0;
+    }
+
+    .tree b {
+      color: #1e293b;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 6px 0;
+    }
+
+    li {
+      margin: 3px 0;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>📄 PDF Master</h1>
+  <p class="subtitle">Full-Stack MERN Project Documentation &mdash; Architecture, API, Flow & Libraries</p>
+
+  <span class="badge badge-blue">React 18</span>
+  <span class="badge badge-green">Node.js</span>
+  <span class="badge badge-purple">MongoDB</span>
+  <span class="badge badge-orange">Express 4</span>
+  <span class="badge badge-blue">TypeScript</span>
+  <span class="badge badge-purple">Vite 6</span>
+
+  <h2>1. Project Overview</h2>
+  <p>PDF Master is a full-stack web application providing 11+ PDF tools through a modern dashboard. Users upload files,
+    select an operation, and download the processed result. The system uses an <strong>async job queue pattern</strong>
+    — the backend immediately returns a Job ID, processes in the background, and the frontend polls for completion.</p>
+
+  <h2>2. Tech Stack</h2>
+
+  <h3>Frontend</h3>
+  <table>
+    <tr>
+      <th>Technology</th>
+      <th>Version</th>
+      <th>Purpose</th>
+    </tr>
+    <tr>
+      <td>React</td>
+      <td>18.3</td>
+      <td>UI framework with hooks</td>
+    </tr>
+    <tr>
+      <td>TypeScript</td>
+      <td>5.x</td>
+      <td>Type safety</td>
+    </tr>
+    <tr>
+      <td>Vite</td>
+      <td>6.4</td>
+      <td>Dev server &amp; bundler</td>
+    </tr>
+    <tr>
+      <td>TailwindCSS</td>
+      <td>4.1</td>
+      <td>Utility-first styling</td>
+    </tr>
+    <tr>
+      <td>React Router</td>
+      <td>7.13</td>
+      <td>Client-side routing</td>
+    </tr>
+    <tr>
+      <td>shadcn/ui + Radix</td>
+      <td>—</td>
+      <td>50+ accessible UI components</td>
+    </tr>
+    <tr>
+      <td>React DnD</td>
+      <td>16.0</td>
+      <td>Drag-and-drop for page reorder</td>
+    </tr>
+    <tr>
+      <td>Motion (Framer)</td>
+      <td>12.x</td>
+      <td>Animations &amp; transitions</td>
+    </tr>
+    <tr>
+      <td>Lucide React</td>
+      <td>0.487</td>
+      <td>Icon library</td>
+    </tr>
+    <tr>
+      <td>Sonner</td>
+      <td>2.0</td>
+      <td>Toast notifications</td>
+    </tr>
+  </table>
+
+  <h3>Backend</h3>
+  <table>
+    <tr>
+      <th>Technology</th>
+      <th>Version</th>
+      <th>Purpose</th>
+    </tr>
+    <tr>
+      <td>Node.js</td>
+      <td>18+</td>
+      <td>JavaScript runtime</td>
+    </tr>
+    <tr>
+      <td>Express</td>
+      <td>4.21</td>
+      <td>HTTP framework &amp; middleware</td>
+    </tr>
+    <tr>
+      <td>MongoDB + Mongoose</td>
+      <td>8.9</td>
+      <td>Database &amp; ODM</td>
+    </tr>
+    <tr>
+      <td>Multer</td>
+      <td>1.4</td>
+      <td>File upload handling</td>
+    </tr>
+    <tr>
+      <td>pdf-lib</td>
+      <td>1.17</td>
+      <td>PDF creation, merge, split, rotate, watermark</td>
+    </tr>
+    <tr>
+      <td>pdf-parse</td>
+      <td>1.1</td>
+      <td>Text extraction from PDFs</td>
+    </tr>
+    <tr>
+      <td>sharp</td>
+      <td>0.32</td>
+      <td>Image processing &amp; thumbnails</td>
+    </tr>
+    <tr>
+      <td>docx</td>
+      <td>8.5</td>
+      <td>DOCX file generation</td>
+    </tr>
+    <tr>
+      <td>archiver</td>
+      <td>7.0</td>
+      <td>ZIP archive creation</td>
+    </tr>
+    <tr>
+      <td>Ghostscript</td>
+      <td>system</td>
+      <td>PDF compression &amp; JPG rendering</td>
+    </tr>
+    <tr>
+      <td>qpdf</td>
+      <td>system</td>
+      <td>AES-256 PDF encryption/decryption</td>
+    </tr>
+  </table>
+
+  <h2 class="page-break">3. Architecture Diagram</h2>
+
+  <div class="diagram-box">
+    <pre style="background:#fff;color:#1e293b;border:none;padding:0;margin:0;">
+┌─────────────────────────────────────────────────────┐
+│                 BROWSER (Frontend)                  │
+│                                                     │
+│  React 18 + TypeScript + Vite + TailwindCSS         │
+│                                                     │
+│  Pages: Landing → Dashboard → ToolPage → NotFound   │
+│                      │                              │
+│               API Service Layer                     │
+│         (fetch + XMLHttpRequest + polling)          │
+└──────────────────────┬──────────────────────────────┘
+                       │ REST API (HTTP)
+                       │ :5173 ──→ :5000
+┌──────────────────────┼───────────────────────────────┐
+│               EXPRESS SERVER (Backend)               │
+│                      │                               │
+│  Middleware: CORS → Multer → JSON Parser             │
+│                      │                               │
+│  Routes:      /api/pdf/*  (7 endpoints)              │
+│                      │                               │
+│  Controller:  pdfController.js (request handling)    │
+│                      │                               │
+│  Service:     pdfService.js   (PDF processing core)  │
+│                      │                               │
+│  ┌───────────────────┼───────────────────────┐       │
+│  │   MongoDB          │   File System        │       │
+│  │  (File + Job)      │  (uploads/ dir)      │       │
+│  └────────────────────┴──────────────────────┘       │
+└──────────────────────────────────────────────────────┘</pre>
+  </div>
+
+  <h2>4. Request-Response Flow</h2>
+
+  <div class="flow-step">
+    <div class="step-num">1</div>
+    <div class="step-text"><strong>User selects a tool</strong> <span>Frontend navigates to
+        <code>/tools/:toolName</code> → ToolPage renders the correct UI</span></div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">2</div>
+    <div class="step-text"><strong>User uploads file(s)</strong> <span><code>POST /api/pdf/upload</code> → Multer saves
+        to <code>uploads/</code> → File record created in MongoDB → Returns <code>fileIds[]</code></span></div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">3</div>
+    <div class="step-text"><strong>User clicks Process</strong> <span><code>POST /api/pdf/process</code> with
+        <code>{ operation, fileIds, options }</code> → Job created → Returns <code>jobId</code> (HTTP 202)</span></div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">4</div>
+    <div class="step-text"><strong>Async processing begins</strong> <span>Backend processes the job in the background
+        using <code>pdfService</code> → Updates Job status on completion/failure</span></div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">5</div>
+    <div class="step-text"><strong>Frontend polls for status</strong> <span><code>GET /api/pdf/job/:jobId</code> every
+        500ms (max 60 attempts) until <code>status === "completed"</code></span></div>
+  </div>
+  <div class="flow-step">
+    <div class="step-num">6</div>
+    <div class="step-text"><strong>User downloads result</strong> <span><code>GET /api/pdf/download/:fileId</code> →
+        Binary stream → Browser saves file</span></div>
+  </div>
+
+  <h2 class="page-break">5. API Endpoints</h2>
+
+  <table>
+    <tr>
+      <th>Method</th>
+      <th>Endpoint</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td><code>POST</code></td>
+      <td><code>/api/pdf/upload</code></td>
+      <td>Upload files (max 10, 50MB each)</td>
+    </tr>
+    <tr>
+      <td><code>POST</code></td>
+      <td><code>/api/pdf/process</code></td>
+      <td>Start a processing job</td>
+    </tr>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/api/pdf/job/:jobId</code></td>
+      <td>Check job status &amp; get output</td>
+    </tr>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/api/pdf/download/:fileId</code></td>
+      <td>Download processed file</td>
+    </tr>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/api/pdf/pagecount/:fileId</code></td>
+      <td>Get PDF page count</td>
+    </tr>
+    <tr>
+      <td><code>GET</code></td>
+      <td><code>/api/pdf/thumbnail/:fileId/:page</code></td>
+      <td>Get page thumbnail (JPEG)</td>
+    </tr>
+    <tr>
+      <td><code>DELETE</code></td>
+      <td><code>/api/pdf/file/:fileId</code></td>
+      <td>Delete a file from server</td>
+    </tr>
+  </table>
+
+  <h3>Supported Operations (for <code>POST /process</code>)</h3>
+  <table>
+    <tr>
+      <th>Operation</th>
+      <th>Key Options</th>
+      <th>Library Used</th>
+    </tr>
+    <tr>
+      <td><code>merge</code></td>
+      <td>—</td>
+      <td>pdf-lib</td>
+    </tr>
+    <tr>
+      <td><code>split</code></td>
+      <td><code>pages: [0, 2, 4]</code></td>
+      <td>pdf-lib</td>
+    </tr>
+    <tr>
+      <td><code>compress</code></td>
+      <td><code>level: "low" | "medium" | "high"</code></td>
+      <td>Ghostscript / pdf-lib</td>
+    </tr>
+    <tr>
+      <td><code>rotate</code></td>
+      <td><code>angle: 90, pages?: [0,1]</code></td>
+      <td>pdf-lib</td>
+    </tr>
+    <tr>
+      <td><code>lock</code></td>
+      <td><code>password: "secret"</code></td>
+      <td>qpdf (AES-256)</td>
+    </tr>
+    <tr>
+      <td><code>unlock</code></td>
+      <td><code>password: "secret"</code></td>
+      <td>qpdf</td>
+    </tr>
+    <tr>
+      <td><code>watermark</code></td>
+      <td><code>text, opacity, fontSize, color</code></td>
+      <td>pdf-lib</td>
+    </tr>
+    <tr>
+      <td><code>rearrange</code></td>
+      <td><code>type: "custom", order: [2,0,1]</code></td>
+      <td>pdf-lib</td>
+    </tr>
+    <tr>
+      <td><code>create</code></td>
+      <td><code>title, content[], textSize, textColor</code></td>
+      <td>pdf-lib</td>
+    </tr>
+    <tr>
+      <td><code>image-to-pdf</code></td>
+      <td><code>order?: [1,0,2]</code></td>
+      <td>pdf-lib + sharp</td>
+    </tr>
+    <tr>
+      <td><code>convert</code></td>
+      <td><code>format: "docx" | "jpg"</code></td>
+      <td>pdf-parse + docx / Ghostscript</td>
+    </tr>
+  </table>
+
+  <h2>6. Database Schemas</h2>
+
+  <h3>File Model</h3>
+  <table>
+    <tr>
+      <th>Field</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td><code>originalName</code></td>
+      <td>String</td>
+      <td>Original uploaded filename</td>
+    </tr>
+    <tr>
+      <td><code>filename</code></td>
+      <td>String (unique)</td>
+      <td>UUID-based filename on disk</td>
+    </tr>
+    <tr>
+      <td><code>path</code></td>
+      <td>String</td>
+      <td>File system path</td>
+    </tr>
+    <tr>
+      <td><code>size</code></td>
+      <td>Number</td>
+      <td>File size in bytes</td>
+    </tr>
+    <tr>
+      <td><code>mimetype</code></td>
+      <td>String</td>
+      <td>MIME type</td>
+    </tr>
+    <tr>
+      <td><code>expiresAt</code></td>
+      <td>Date</td>
+      <td>Auto-deletes after 1 hour (TTL)</td>
+    </tr>
+  </table>
+
+  <h3>Job Model</h3>
+  <table>
+    <tr>
+      <th>Field</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td><code>operation</code></td>
+      <td>String (enum)</td>
+      <td>One of 11 operations</td>
+    </tr>
+    <tr>
+      <td><code>status</code></td>
+      <td>String (enum)</td>
+      <td>pending → processing → completed / failed</td>
+    </tr>
+    <tr>
+      <td><code>inputFiles</code></td>
+      <td>[ObjectId]</td>
+      <td>References to uploaded File documents</td>
+    </tr>
+    <tr>
+      <td><code>outputFile</code></td>
+      <td>ObjectId</td>
+      <td>Reference to output File (on completion)</td>
+    </tr>
+    <tr>
+      <td><code>options</code></td>
+      <td>Mixed</td>
+      <td>Operation-specific configuration</td>
+    </tr>
+    <tr>
+      <td><code>error</code></td>
+      <td>String</td>
+      <td>Error message (if failed)</td>
+    </tr>
+  </table>
+
+  <h2 class="page-break">7. Folder Structure</h2>
+
+  <div class="tree">
+    <pre>
+    <b>PDF Tool/</b>
+    ├── <b>backend/</b>
+    │ ├── config/db.js <i>— MongoDB connection</i>
+    │ ├── controllers/pdfController.js <i>— 7 endpoint handlers</i>
+    │ ├── middleware/
+    │ │ ├── upload.js <i>— Multer config (50MB, file filter)</i>
+    │ │ └── errorHandler.js <i>— Global error middleware</i>
+    │ ├── models/
+    │ │ ├── File.js <i>— File schema (TTL auto-delete)</i>
+    │ │ └── Job.js <i>— Job schema (async processing)</i>
+    │ ├── routes/pdf.js <i>— Route definitions</i>
+    │ ├── services/pdfService.js <i>— 1000+ lines PDF logic</i>
+    │ ├── uploads/ <i>— Temp file storage</i>
+    │ └── server.js <i>— Entry point</i>
+    │
+    ├── <b>frontend/</b>
+    │ └── src/app/
+    │ ├── components/
+    │ │ ├── layout/ (Layout, Navbar, Sidebar)
+    │ │ └── ui/ (FileUploader, Modal, 50+ shadcn components)
+    │ ├── pages/
+    │ │ ├── LandingPage.tsx <i>— Marketing homepage</i>
+    │ │ ├── Dashboard.tsx <i>— Tool selection grid</i>
+    │ │ ├── ToolPage.tsx <i>— Dynamic tool workspace</i>
+    │ │ └── NotFound.tsx <i>— 404 page</i>
+    │ ├── services/api.ts <i>— API client (upload, process, poll, download)</i>
+    │ └── routes.tsx <i>— React Router config</i>
+    │
+    └── README.md
+    </pre>
+  </div>
+
+  <h2>8. Frontend Routing</h2>
+  <table>
+    <tr>
+      <th>Path</th>
+      <th>Component</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td><code>/</code></td>
+      <td>LandingPage</td>
+      <td>Marketing page with feature cards</td>
+    </tr>
+    <tr>
+      <td><code>/dashboard</code></td>
+      <td>Dashboard</td>
+      <td>Grid of all 11 PDF tools</td>
+    </tr>
+    <tr>
+      <td><code>/tools/:toolName</code></td>
+      <td>ToolPage</td>
+      <td>Dynamic workspace for each tool</td>
+    </tr>
+    <tr>
+      <td><code>*</code></td>
+      <td>NotFound</td>
+      <td>404 fallback page</td>
+    </tr>
+  </table>
+
+  <h2>9. Security</h2>
+  <ul>
+    <li><strong>TTL Auto-Cleanup:</strong> Uploaded files expire and are auto-deleted from MongoDB after 1 hour</li>
+    <li><strong>AES-256 Encryption:</strong> PDF lock uses qpdf with 256-bit encryption</li>
+    <li><strong>File Validation:</strong> Only PDF, JPG, PNG, WebP, and DOCX files accepted (Multer filter)</li>
+    <li><strong>Size Limit:</strong> 50MB max per file (configurable via <code>.env</code>)</li>
+    <li><strong>CORS:</strong> Only the configured <code>CLIENT_URL</code> is allowed</li>
+  </ul>
+
+  <h2>10. How to Run</h2>
+  <pre>
+# Backend
+cd backend
+cp .env.example .env     # Set MONGODB_URI
+npm install
+npm run dev              # → http://localhost:5000
+
+# Frontend
+cd frontend
+npm install
+npm run dev              # → http://localhost:5173
+</pre>
+
+</body>
+
+</html>
