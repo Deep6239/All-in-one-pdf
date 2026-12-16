@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, DragEvent } from "react";
 import { Upload, File, X } from "lucide-react";
-import Button from "./Button";
+import Button from "./button";
 
 interface FileUploaderProps {
   onFilesSelected: (files: File[]) => void;

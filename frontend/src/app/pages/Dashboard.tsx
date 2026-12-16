@@ -15,7 +15,7 @@ import {
   Clock,
   Image,
 } from "lucide-react";
-import Card from "../components/ui/Card";
+import Card from "../components/ui/card";
 
 const tools = [
   { id: "create", icon: FilePlus, name: "Create PDF", description: "Create PDFs from scratch", color: "from-blue-500 to-cyan-500" },

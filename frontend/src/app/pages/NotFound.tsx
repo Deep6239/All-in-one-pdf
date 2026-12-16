@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { FileQuestion } from "lucide-react";
-import Button from "../components/ui/Button";
+import Button from "../components/ui/button";
 
 export default function NotFound() {
   return (

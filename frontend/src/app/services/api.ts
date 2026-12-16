@@ -1,4 +1,6 @@
-const API_BASE = "http://localhost:5000/api/pdf";
+const API_BASE = (import.meta as ImportMeta & {
+    env?: { VITE_API_BASE_URL?: string };
+}).env?.VITE_API_BASE_URL ?? "/api/pdf";
 
 /**
  * Upload files to the backend.

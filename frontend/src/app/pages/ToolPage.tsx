@@ -26,8 +26,8 @@ import {
   Palette,
 } from "lucide-react";
 import FileUploader from "../components/ui/FileUploader";
-import Button from "../components/ui/Button";
-import Card from "../components/ui/Card";
+import Button from "../components/ui/button";
+import Card from "../components/ui/card";
 import ProgressBar from "../components/ui/ProgressBar";
 import Modal from "../components/ui/Modal";
 import {
@@ -35,6 +35,7 @@ import {
   processFiles,
   pollJobStatus,
   downloadFile,
+  getDownloadUrl,
   getPageCount as apiGetPageCount,
   getPageThumbnailUrl,
   JobResult,
@@ -1178,7 +1179,7 @@ export default function ToolPage() {
                 type="text"
                 value={
                   jobResult?.outputFile
-                    ? `${window.location.origin}/api/pdf/download/${jobResult.outputFile.id}`
+                    ? new URL(getDownloadUrl(jobResult.outputFile.id), window.location.origin).toString()
                     : ""
                 }
                 readOnly
@@ -1189,7 +1190,7 @@ export default function ToolPage() {
                 onClick={() => {
                   if (jobResult?.outputFile) {
                     navigator.clipboard.writeText(
-                      `http://localhost:5000/api/pdf/download/${jobResult.outputFile.id}`
+                      new URL(getDownloadUrl(jobResult.outputFile.id), window.location.origin).toString()
                     );
                   }
                 }}

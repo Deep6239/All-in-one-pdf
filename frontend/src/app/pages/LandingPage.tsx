@@ -16,8 +16,8 @@ import {
   Cloud,
   Image
 } from "lucide-react";
-import Button from "../components/ui/Button";
-import Card from "../components/ui/Card";
+import Button from "../components/ui/button";
+import Card from "../components/ui/card";
 
 const features = [
   { icon: FilePlus, name: "Create PDF", description: "Create PDFs from scratch", color: "from-blue-500 to-cyan-500", path: "/tools/create" },
