@@ -51,8 +51,8 @@ pipeline{
                 sh '''
                     set -e
 
-                    test -f frontend/Dockerfile
-                    test -f backend/Dockerfile
+                    test -f frontend/dockerfile
+                    test -f backend/dockerfile
 
                     test -f frontend/package.json
                     test -f backend/package.json
