@@ -57,6 +57,9 @@ pipeline{
                     test -f frontend/package.json
                     test -f backend/package.json
 
+                    test -f kubernetes/frontend/deployment.yml
+                    test -f kubernetes/backend/deployment.yml
+
                     test -d kubernetes
 
                     echo "Source validation successful"
@@ -152,10 +155,10 @@ pipeline{
                 sh '''
                     set -e
 
-                    kubectl apply -f kubernetes/frontend-deployment.yaml \
+                    kubectl apply -f kubernetes/frontend/deployment.yml \
                       -n ${K8S_NAMESPACE}
 
-                    kubectl apply -f kubernetes/backend-deployment.yaml \
+                    kubectl apply -f kubernetes/backend/deployment.yml \
                       -n ${K8S_NAMESPACE}
 
                     kubectl set image deployment/frontend \
